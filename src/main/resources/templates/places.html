@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Места</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">Society Simulator</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/people">Люди</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/places">Места</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container mb-5">
+    <h1 class="h3 mb-4">Места</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header">Дома</div>
+                <div class="card-body">
+                    <ul class="list-group mb-3" th:if="${!#lists.isEmpty(homes)}">
+                        <li class="list-group-item d-flex justify-content-between align-items-center"
+                            th:each="h : ${homes}">
+                            <div>
+                                <div class="fw-semibold" th:text="${h.address}">Адрес</div>
+                                <div class="small text-muted">
+                                    <span th:text="|Качество: ${h.quality}/10|">Качество</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                    <div th:if="${#lists.isEmpty(homes)}" class="text-muted mb-3">
+                        Дома ещё не созданы.
+                    </div>
+
+                    <form th:action="@{/places/home}" method="post" th:object="${newHome}" class="row g-2">
+                        <div class="col-12">
+                            <label class="form-label">Адрес</label>
+                            <input type="text" class="form-control" th:field="*{address}"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Качество (1–10)</label>
+                            <input type="number" class="form-control" min="1" max="10" th:field="*{quality}"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Мир</label>
+                            <select class="form-select" name="worldId">
+                                <option value="">—</option>
+                                <option th:each="w : ${worlds}" th:value="${w.id}" th:text="${w.name}"></option>
+                            </select>
+                        </div>
+                        <div class="col-12 d-grid">
+                            <button type="submit" class="btn btn-primary btn-sm">Добавить дом</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header">Места учёбы</div>
+                <div class="card-body">
+                    <ul class="list-group mb-3" th:if="${!#lists.isEmpty(studyPlaces)}">
+                        <li class="list-group-item"
+                            th:each="s : ${studyPlaces}">
+                            <div class="fw-semibold" th:text="${s.name}">Название</div>
+                            <div class="small text-muted">
+                                <span th:text="${s.organizationName}">Организация</span><br/>
+                                <span th:text="|Качество: ${s.quality}/10|">Качество</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div th:if="${#lists.isEmpty(studyPlaces)}" class="text-muted mb-3">
+                        Места учёбы ещё не созданы.
+                    </div>
+
+                    <form th:action="@{/places/study}" method="post" th:object="${newStudyPlace}" class="row g-2">
+                        <div class="col-12">
+                            <label class="form-label">Название</label>
+                            <input type="text" class="form-control" th:field="*{name}"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Организация</label>
+                            <input type="text" class="form-control" th:field="*{organizationName}"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Качество (1–10)</label>
+                            <input type="number" class="form-control" min="1" max="10" th:field="*{quality}"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Мир</label>
+                            <select class="form-select" name="worldId">
+                                <option value="">—</option>
+                                <option th:each="w : ${worlds}" th:value="${w.id}" th:text="${w.name}"></option>
+                            </select>
+                        </div>
+                        <div class="col-12 d-grid">
+                            <button type="submit" class="btn btn-primary btn-sm">Добавить место учёбы</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header">Места работы</div>
+                <div class="card-body">
+                    <ul class="list-group mb-3" th:if="${!#lists.isEmpty(workPlaces)}">
+                        <li class="list-group-item"
+                            th:each="w : ${workPlaces}">
+                            <div class="fw-semibold" th:text="${w.name}">Название</div>
+                            <div class="small text-muted">
+                                <span th:text="${w.organizationName}">Организация</span><br/>
+                                <span th:text="|Качество: ${w.quality}/10|">Качество</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div th:if="${#lists.isEmpty(workPlaces)}" class="text-muted mb-3">
+                        Места работы ещё не созданы.
+                    </div>
+
+                    <form th:action="@{/places/work}" method="post" th:object="${newWorkPlace}" class="row g-2">
+                        <div class="col-12">
+                            <label class="form-label">Название</label>
+                            <input type="text" class="form-control" th:field="*{name}"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Организация</label>
+                            <input type="text" class="form-control" th:field="*{organizationName}"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Качество (1–10)</label>
+                            <input type="number" class="form-control" min="1" max="10" th:field="*{quality}"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Мир</label>
+                            <select class="form-select" name="worldId">
+                                <option value="">—</option>
+                                <option th:each="w : ${worlds}" th:value="${w.id}" th:text="${w.name}"></option>
+                            </select>
+                        </div>
+                        <div class="col-12 d-grid">
+                            <button type="submit" class="btn btn-primary btn-sm">Добавить работу</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="/" class="btn btn-link">&larr; На главную</a>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+</body>
+</html>

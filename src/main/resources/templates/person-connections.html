@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="|Связи ${person.name}|">Социальные связи</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/">Society Simulator</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="/people">Люди</a></li>
+                <li class="nav-item"><a class="nav-link" href="/places">Места</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container mb-5">
+    <h1 class="h3 mb-3" th:text="|Социальные связи ${person.name}|">Связи</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <div th:if="${#lists.isEmpty(connections)}" class="text-muted">
+                Нет социальных связей.
+            </div>
+            <div class="table-responsive" th:if="${!#lists.isEmpty(connections)}">
+                <table class="table align-middle">
+                    <thead>
+                    <tr>
+                        <th>Тип связи</th>
+                        <th>Человек</th>
+                        <th>Близость (0–100)</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${connections}">
+                        <td>
+                            <span class="badge bg-light text-dark border" th:text="${c.type}">FRIEND</span>
+                        </td>
+                        <td th:text="${c.fromPerson.id == person.id ? c.toPerson.name : c.fromPerson.name}">
+                            Имя
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="flex-grow-1 me-2">
+                                    <div class="progress" style="height: .7rem;">
+                                        <div class="progress-bar" role="progressbar"
+                                             th:style="|width:${c.closeness}%;|"
+                                             th:text="|${c.closeness}%|"></div>
+                                    </div>
+                                </div>
+                                <span class="small text-muted" th:text="${c.closeness}">0</span>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a th:href="@{|/people/${person.id}|}" class="btn btn-link">&larr; Назад к человеку</a>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+</body>
+</html>
